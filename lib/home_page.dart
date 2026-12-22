@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:ui';
 import 'package:flutter/material.dart';
@@ -56,6 +57,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   late AnimationController _pulseController;
   String selectedBugId = "";
   VideoPlayerController? _videoController;
+  Timer? _videoResumeTimer;
 
   String _selectedBugMode = "number";
   String _senderMode = "private";
@@ -122,8 +124,22 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     }
   }
 
+  bool _onScrollNotification(ScrollNotification notification) {
+    if (notification is ScrollStartNotification) {
+      _videoResumeTimer?.cancel();
+      _videoController?.pause();
+    } else if (notification is ScrollEndNotification) {
+      _videoResumeTimer?.cancel();
+      _videoResumeTimer = Timer(const Duration(milliseconds: 220), () {
+        if (mounted) _videoController?.play();
+      });
+    }
+    return false;
+  }
+
   @override
   void dispose() {
+    _videoResumeTimer?.cancel();
     _videoController?.dispose();
     _pulseController.dispose();
     targetController.dispose();
@@ -404,28 +420,31 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
           ),
 
           SafeArea(
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _buildTopHeader(),
-                  const SizedBox(height: 16),
-                  _buildVideoBox(),
-                  const SizedBox(height: 16),
-                  _buildTargetModeSelector(),
-                  const SizedBox(height: 16),
-                  _buildTargetInput(),
-                  const SizedBox(height: 16),
-                  _buildBugSelector(), // ← YANG BARU
-                  const SizedBox(height: 20),
-                  _buildSenderConfig(),
-                  const SizedBox(height: 24),
-                  _buildSendButton(),
-                  const SizedBox(height: 20),
-                ],
+            child: NotificationListener<ScrollNotification>(
+              onNotification: _onScrollNotification,
+              child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _buildTopHeader(),
+                    const SizedBox(height: 16),
+                    _buildVideoBox(),
+                    const SizedBox(height: 16),
+                    _buildTargetModeSelector(),
+                    const SizedBox(height: 16),
+                    _buildTargetInput(),
+                    const SizedBox(height: 16),
+                    _buildBugSelector(),
+                    const SizedBox(height: 20),
+                    _buildSenderConfig(),
+                    const SizedBox(height: 24),
+                    _buildSendButton(),
+                    const SizedBox(height: 20),
+                  ],
+                ),
               ),
             ),
           ),
@@ -606,7 +625,9 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                   child: SizedBox(
                     width: _videoController!.value.size.width,
                     height: _videoController!.value.size.height,
+                    child: RepaintBoundary(
                     child: VideoPlayer(_videoController!),
+                  ),
                   ),
                 ),
               )

@@ -22,7 +22,6 @@ import 'bug_sender.dart';
 import 'profile_page.dart';
 import 'riwayat_page.dart';
 import 'info_page.dart';
-import 'control_panel.dart';
 import 'widgets/custom_popup.dart';
 
 // ═══════════════════════════════════════════════════════════════
@@ -117,7 +116,8 @@ class _DashboardPageState extends State<DashboardPage>
   int batteryLevel = 0;
   bool isCharging = false;
   Timer? _clockTimer;
-  DateTime _now = DateTime.now();
+  Timer? _bannerResumeTimer;
+  final ValueNotifier<DateTime> _clock = ValueNotifier(DateTime.now());
 
   // ─── VIDEO CONTROLLERS ───
   VideoPlayerController? _bannerVideoController;
@@ -212,7 +212,7 @@ class _DashboardPageState extends State<DashboardPage>
   // ═══════════════════════════════════════════════════════════
   void _initClock() {
     _clockTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted) setState(() => _now = DateTime.now());
+      _clock.value = DateTime.now();
     });
   }
 
@@ -370,8 +370,6 @@ class _DashboardPageState extends State<DashboardPage>
           userRole: role,
           listDoos: listDoos,
         );
-      } else if (index == 4) {
-        _selectedPage = const ControlPanelPage();
       }
     });
   }
@@ -639,14 +637,29 @@ class _DashboardPageState extends State<DashboardPage>
     Navigator.pop(context);
   }
 
+  bool _onHomeScroll(ScrollNotification notification) {
+    if (notification is ScrollStartNotification) {
+      _bannerResumeTimer?.cancel();
+      _bannerVideoController?.pause();
+    } else if (notification is ScrollEndNotification) {
+      _bannerResumeTimer?.cancel();
+      _bannerResumeTimer = Timer(const Duration(milliseconds: 220), () {
+        if (mounted) _bannerVideoController?.play();
+      });
+    }
+    return false;
+  }
+
   // ═══════════════════════════════════════════════════════════
   //  HOME PAGE — LAYOUT COMPACT
   // ═══════════════════════════════════════════════════════════
   Widget _buildHomePage() {
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: 14.0),
-      child: Column(
+    return NotificationListener<ScrollNotification>(
+      onNotification: _onHomeScroll,
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.symmetric(horizontal: 14.0),
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 6),
@@ -685,8 +698,9 @@ class _DashboardPageState extends State<DashboardPage>
             const SizedBox(height: 12),
           ],
 
-          const SizedBox(height: 110),
-        ],
+            const SizedBox(height: 110),
+          ],
+        ),
       ),
     );
   }
@@ -848,17 +862,6 @@ class _DashboardPageState extends State<DashboardPage>
         onTap: _showWhatsAppMenu,
       ),
       _QuickMenuItem(
-        icon: Icons.phone_android_rounded,
-        label: "RAT",
-        color: LG.accentRed,
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const ControlPanelPage()),
-          );
-        },
-      ),
-      _QuickMenuItem(
         icon: Icons.output_rounded,
         label: "Sender",
         color: LG.accentBlue,
@@ -916,25 +919,18 @@ class _DashboardPageState extends State<DashboardPage>
   }
 
   Widget _buildQuickMenuCard(_QuickMenuItem item) {
-    return GestureDetector(
-      onTap: item.onTap,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(12),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-          child: Container(
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: item.onTap,
+          child: Ink(
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Colors.white.withValues(alpha: 0.10),
-                  Colors.white.withValues(alpha: 0.03),
-                ],
-              ),
+              color: LG.bgSurface,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: Colors.white.withValues(alpha: 0.12),
+                color: Colors.white.withValues(alpha: 0.10),
                 width: 1,
               ),
             ),
@@ -946,18 +942,14 @@ class _DashboardPageState extends State<DashboardPage>
                   height: 34,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.white.withValues(alpha: 0.08),
+                    color: Colors.white.withValues(alpha: 0.06),
                     border: Border.all(
                       color: item.color.withValues(alpha: 0.30),
                       width: 1,
                     ),
                   ),
                   child: Center(
-                    child: FaIcon(
-                      item.icon,
-                      color: item.color,
-                      size: 14,
-                    ),
+                    child: FaIcon(item.icon, color: item.color, size: 14),
                   ),
                 ),
                 const SizedBox(height: 5),
@@ -1277,10 +1269,6 @@ class _DashboardPageState extends State<DashboardPage>
   Widget _buildBannerWithProfile() {
     final isOwner = role.toLowerCase() == 'owner';
 
-    // Format jam
-    final hour = _now.hour.toString().padLeft(2, '0');
-    final minute = _now.minute.toString().padLeft(2, '0');
-
     return Container(
       height: 195,
       decoration: BoxDecoration(
@@ -1310,7 +1298,9 @@ class _DashboardPageState extends State<DashboardPage>
                 child: SizedBox(
                   width: _bannerVideoController!.value.size.width,
                   height: _bannerVideoController!.value.size.height,
-                  child: VideoPlayer(_bannerVideoController!),
+                  child: RepaintBoundary(
+                    child: VideoPlayer(_bannerVideoController!),
+                  ),
                 ),
               )
             else
@@ -1338,10 +1328,14 @@ class _DashboardPageState extends State<DashboardPage>
               child: Row(
                 children: [
                   // JAM
-                  _buildInfoPill(
-                    icon: Icons.access_time_rounded,
-                    label: "$hour:$minute",
-                    iconColor: LG.accentGold,
+                  ValueListenableBuilder<DateTime>(
+                    valueListenable: _clock,
+                    builder: (_, now, __) => _buildInfoPill(
+                      icon: Icons.access_time_rounded,
+                      label:
+                          "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}",
+                      iconColor: LG.accentGold,
+                    ),
                   ),
                   const SizedBox(width: 8),
                   // BATTERY
@@ -1957,7 +1951,6 @@ class _DashboardPageState extends State<DashboardPage>
               _buildNavItem(1, FontAwesomeIcons.whatsapp, "WA"),
               _buildNavItem(2, Icons.notifications_none_rounded, "Info"),
               _buildNavItem(3, Icons.grid_on_rounded, "Tools"),
-              _buildNavItem(4, Icons.explore_outlined, "RAT"),
             ],
           ),
         ),
@@ -2028,6 +2021,8 @@ class _DashboardPageState extends State<DashboardPage>
     _bannerVideoController?.dispose();
     _newsTimer?.cancel();
     _clockTimer?.cancel();
+    _bannerResumeTimer?.cancel();
+    _clock.dispose();
     _newsPageController.dispose();
     try {
       channel.sink.close(status.goingAway);

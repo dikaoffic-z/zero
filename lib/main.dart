@@ -6,7 +6,6 @@ import 'home_page.dart';
 import 'seller_page.dart';
 import 'admin_page.dart';
 import 'owner_page.dart';
-import 'control_panel.dart';
 
 // ═══════════════════════════════════════════════════════════════
 //  LIQUID GLASS PALETTE — Monochrome
@@ -287,14 +286,6 @@ class MyApp extends StatelessWidget {
               builder: (_) => OwnerPage(
                 sessionKey: args['sessionKey'],
                 username: args['username'],
-              ),
-            );
-
-          case '/control_panel':
-            final args = settings.arguments as Map<String, dynamic>?;
-            return MaterialPageRoute(
-              builder: (_) => ControlPanelPage(
-                device: args != null ? args['device'] : null,
               ),
             );
 
