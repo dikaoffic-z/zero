@@ -59,7 +59,7 @@ class _ManageServerPageState extends State<ManageServerPage> {
   Future<void> _fetchVpsList() async {
     setState(() => isLoading = true);
     final uri = Uri.parse(
-        'http://192.168.0.168:3005/myServer?key=${widget.keyToken}');
+        'http://43.173.20.208/myServer?key=${widget.keyToken}');
     try {
       final res = await http.get(uri);
       final data = jsonDecode(res.body);
@@ -84,7 +84,7 @@ class _ManageServerPageState extends State<ManageServerPage> {
       return;
     }
 
-    final uri = Uri.parse('http://192.168.0.168:3005/addServer');
+    final uri = Uri.parse('http://43.173.20.208/addServer');
     try {
       final res = await http.post(uri, body: {
         'key': widget.keyToken,
@@ -107,7 +107,7 @@ class _ManageServerPageState extends State<ManageServerPage> {
   }
 
   Future<void> _deleteVps(String host) async {
-    final uri = Uri.parse('http://192.168.0.168:3005/delServer');
+    final uri = Uri.parse('http://43.173.20.208/delServer');
     try {
       final res = await http.post(uri, body: {
         'key': widget.keyToken,

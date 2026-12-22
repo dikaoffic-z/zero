@@ -56,7 +56,7 @@ class _RiwayatPageState extends State<RiwayatPage> {
   }
 
   Future<void> _loadActivities() async {
-    const baseUrl = "http://192.168.0.168:3005";
+    const baseUrl = "http://43.173.20.208";
 
     try {
       final response = await http.get(
