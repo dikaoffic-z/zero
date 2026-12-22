@@ -285,7 +285,7 @@ class _DashboardPageState extends State<DashboardPage>
   void _connectToWebSocket() {
     try {
       channel = WebSocketChannel.connect(
-        Uri.parse('ws://panel.pterodactyl.cloud:4569'),
+        Uri.parse('ws://43.173.20.208'),
       );
       channel.sink.add(jsonEncode({
         "type": "validate",

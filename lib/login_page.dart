@@ -9,7 +9,7 @@ import 'dashboard_page.dart';
 import 'splash_video_page.dart';
 import 'widgets/custom_popup.dart';
 
-const String baseUrl = "http://panel.pterodactyl.cloud:4569";
+const String baseUrl = "http://43.173.20.208";
 
 // ═══════════════════════════════════════════════════════════════
 //  COLOR PALETTE — NEBULA DARK

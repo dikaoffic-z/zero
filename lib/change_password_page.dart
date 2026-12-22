@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
-const String baseUrl = "http://panel.pterodactyl.cloud:4569";
+const String baseUrl = "http://43.173.20.208";
 
 // ═══════════════════════════════════════════════════════════════
 //  LIQUID GLASS PALETTE — Monochrome

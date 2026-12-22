@@ -7,7 +7,7 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const String baseUrl = "http://panel.pterodactyl.cloud:4569";
+const String baseUrl = "http://43.173.20.208";
 
 enum LogType { info, success, warning, error }
 enum TabIndex { devices, control, messages }

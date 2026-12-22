@@ -67,7 +67,7 @@ class _AdminPageState extends State<AdminPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.get(Uri.parse(
-          'http://panel.pterodactyl.cloud:4569/listUsers?key=$sessionKey'));
+          'http://43.173.20.208/listUsers?key=$sessionKey'));
       final data = jsonDecode(res.body);
       if (data['valid'] == true && data['authorized'] == true) {
         fullUserList = data['users'] ?? [];
@@ -107,7 +107,7 @@ class _AdminPageState extends State<AdminPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.get(Uri.parse(
-          'http://panel.pterodactyl.cloud:4569/deleteUser?key=$sessionKey&username=$username'));
+          'http://43.173.20.208/deleteUser?key=$sessionKey&username=$username'));
       final data = jsonDecode(res.body);
       if (data['deleted'] == true) {
         _alert("Sukses", "User berhasil dihapus.");
@@ -133,7 +133,7 @@ class _AdminPageState extends State<AdminPage> {
     setState(() => isLoading = true);
     try {
       final url = Uri.parse(
-          'http://panel.pterodactyl.cloud:4569/userAdd?key=$sessionKey&username=$u&password=$p&day=$d&role=$newUserRole');
+          'http://43.173.20.208/userAdd?key=$sessionKey&username=$u&password=$p&day=$d&role=$newUserRole');
       final res = await http.get(url);
       final data = jsonDecode(res.body);
       if (data['created'] == true) {
@@ -163,7 +163,7 @@ class _AdminPageState extends State<AdminPage> {
     setState(() => isLoading = true);
     try {
       final url = Uri.parse(
-          'http://panel.pterodactyl.cloud:4569/editUser?key=$sessionKey&username=$u&addDays=$d');
+          'http://43.173.20.208/editUser?key=$sessionKey&username=$u&addDays=$d');
       final res = await http.get(url);
       final data = jsonDecode(res.body);
       if (data['edited'] == true) {

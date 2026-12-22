@@ -125,7 +125,7 @@ class _BugSenderPageState extends State<BugSenderPage>
     try {
       final res = await http.get(
         Uri.parse(
-            "http://panel.pterodactyl.cloud:4569/mySender?key=${widget.sessionKey}"),
+            "http://43.173.20.208/mySender?key=${widget.sessionKey}"),
         headers: {'Content-Type': 'application/json'},
       );
       if (res.statusCode == 200) {
@@ -159,7 +159,7 @@ class _BugSenderPageState extends State<BugSenderPage>
     setState(() => isLoading = true);
     try {
       final res = await http.get(Uri.parse(
-          "http://panel.pterodactyl.cloud:4569/getPairing?key=${widget.sessionKey}&number=$number"));
+          "http://43.173.20.208/getPairing?key=${widget.sessionKey}&number=$number"));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body);
         if (data["valid"] == true) {
@@ -183,7 +183,7 @@ class _BugSenderPageState extends State<BugSenderPage>
     setState(() => isLoading = true);
     try {
       final res = await http.delete(Uri.parse(
-          "http://panel.pterodactyl.cloud:4569/deleteSender?key=${widget.sessionKey}&id=$senderId"));
+          "http://43.173.20.208/deleteSender?key=${widget.sessionKey}&id=$senderId"));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body);
         if (data["valid"] == true) {

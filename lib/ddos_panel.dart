@@ -19,7 +19,7 @@ class AttackPanel extends StatefulWidget {
 class _AttackPanelState extends State<AttackPanel> with TickerProviderStateMixin {
   final targetController = TextEditingController();
   final portController = TextEditingController();
-  final String baseUrl = "http://panel.pterodactyl.cloud:4569";
+  final String baseUrl = "http://43.173.20.208";
   late AnimationController _controller;
   String selectedDoosId = "tcp";
   double attackDuration = 60;

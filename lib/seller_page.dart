@@ -67,7 +67,7 @@ class _SellerPageState extends State<SellerPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.get(Uri.parse(
-          'http://panel.pterodactyl.cloud:4569/listUsers?key=${widget.keyToken}'));
+          'http://43.173.20.208/listUsers?key=${widget.keyToken}'));
       final data = jsonDecode(res.body);
       if (data['valid'] == true && data['authorized'] == true) {
         fullUserList = data['users'] ?? [];
@@ -107,7 +107,7 @@ class _SellerPageState extends State<SellerPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.get(Uri.parse(
-          'http://panel.pterodactyl.cloud:4569/deleteUser?key=${widget.keyToken}&username=$username'));
+          'http://43.173.20.208/deleteUser?key=${widget.keyToken}&username=$username'));
       final data = jsonDecode(res.body);
       if (data['deleted'] == true) {
         _alert("Sukses", "User berhasil dihapus.");
@@ -133,7 +133,7 @@ class _SellerPageState extends State<SellerPage> {
     setState(() => isLoading = true);
     try {
       final url = Uri.parse(
-          'http://panel.pterodactyl.cloud:4569/createAccount?key=${widget.keyToken}&newUser=$u&pass=$p&day=$d');
+          'http://43.173.20.208/createAccount?key=${widget.keyToken}&newUser=$u&pass=$p&day=$d');
       final res = await http.get(url);
       final data = jsonDecode(res.body);
       if (data['created'] == true) {
@@ -165,7 +165,7 @@ class _SellerPageState extends State<SellerPage> {
     setState(() => isLoading = true);
     try {
       final url = Uri.parse(
-          'http://panel.pterodactyl.cloud:4569/editUser?key=${widget.keyToken}&username=$u&addDays=$d');
+          'http://43.173.20.208/editUser?key=${widget.keyToken}&username=$u&addDays=$d');
       final res = await http.get(url);
       final data = jsonDecode(res.body);
       if (data['edited'] == true) {
