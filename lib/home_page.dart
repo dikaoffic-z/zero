@@ -192,10 +192,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
     setState(() => _isSending = true);
 
-    final effectiveSenderMode =
-        widget.role == 'owner'
-            ? _senderMode
-            : 'private';
+    final effectiveSenderMode = _senderMode;
 
     try {
       final res = await http.get(Uri.parse(
@@ -1079,8 +1076,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   //  SENDER CONFIG
   // ═══════════════════════════════════════════════════════════
   Widget _buildSenderConfig() {
-    final isRoleAllowed = widget.role == 'owner';
-
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -1176,10 +1171,9 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                           count: _globalSenderCount,
                           icon: Icons.cell_tower_rounded,
                           isSelected: _senderMode == 'global',
-                          isLocked: !isRoleAllowed,
-                          onTap: isRoleAllowed
-                              ? () => setState(() => _senderMode = 'global')
-                              : null,
+                          isLocked: false,
+                          onTap: () =>
+                              setState(() => _senderMode = 'global'),
                         ),
                       ),
                       const SizedBox(width: 12),

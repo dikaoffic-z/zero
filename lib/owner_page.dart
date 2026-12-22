@@ -53,8 +53,6 @@ class _OwnerPageState extends State<OwnerPage> {
   List<dynamic> filteredList = [];
 
   final List<String> roleOptions = [
-    'admin',
-    'reseller',
     'member',
   ];
   String selectedRole = 'member';
@@ -214,10 +212,6 @@ class _OwnerPageState extends State<OwnerPage> {
     switch (role.toLowerCase()) {
       case 'owner':
         return LG.accentPurple;
-      case 'admin':
-        return LG.accentRed;
-      case 'reseller':
-        return LG.accentBlue;
       case 'member':
       default:
         return LG.accentGreen;
@@ -228,10 +222,6 @@ class _OwnerPageState extends State<OwnerPage> {
     switch (role.toLowerCase()) {
       case 'owner':
         return FontAwesomeIcons.crown;
-      case 'admin':
-        return FontAwesomeIcons.userShield;
-      case 'reseller':
-        return FontAwesomeIcons.store;
       case 'member':
       default:
         return FontAwesomeIcons.user;

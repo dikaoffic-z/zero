@@ -3,8 +3,6 @@ import 'login_page.dart';
 import 'landing_page.dart';
 import 'dashboard_page.dart';
 import 'home_page.dart';
-import 'seller_page.dart';
-import 'admin_page.dart';
 import 'owner_page.dart';
 
 // ═══════════════════════════════════════════════════════════════
@@ -260,22 +258,6 @@ class MyApp extends StatelessWidget {
                     args['listBug'] ?? []),
                 role: args['role'],
                 expiredDate: args['expiredDate'],
-                sessionKey: args['sessionKey'],
-              ),
-            );
-
-          case '/seller':
-            final args = settings.arguments as Map<String, dynamic>;
-            return MaterialPageRoute(
-              builder: (_) => SellerPage(
-                keyToken: args['keyToken'],
-              ),
-            );
-
-          case '/admin':
-            final args = settings.arguments as Map<String, dynamic>;
-            return MaterialPageRoute(
-              builder: (_) => AdminPage(
                 sessionKey: args['sessionKey'],
               ),
             );

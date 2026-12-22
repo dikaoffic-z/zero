@@ -12,10 +12,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:video_player/video_player.dart';
 
 // Import halaman lain
-import 'admin_page.dart';
 import 'owner_page.dart';
 import 'home_page.dart';
-import 'seller_page.dart';
 import 'tools_gateway.dart';
 import 'landing_page.dart';
 import 'bug_sender.dart';
@@ -626,11 +624,7 @@ class _DashboardPageState extends State<DashboardPage>
 
   void _onSidebarTabSelected(int index) {
     setState(() {
-      if (index == 1) {
-        _selectedPage = SellerPage(keyToken: sessionKey);
-      } else if (index == 2) {
-        _selectedPage = AdminPage(sessionKey: sessionKey);
-      } else if (index == 3) {
+      if (index == 3) {
         _selectedPage = OwnerPage(sessionKey: sessionKey, username: username);
       }
     });
@@ -1699,18 +1693,6 @@ class _DashboardPageState extends State<DashboardPage>
               child: ListView(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 children: [
-                  if (role == "reseller")
-                    _buildDrawerMenuItem(
-                      icon: Icons.storefront,
-                      label: "Seller Page",
-                      onTap: () => _onSidebarTabSelected(1),
-                    ),
-                  if (role == "admin")
-                    _buildDrawerMenuItem(
-                      icon: Icons.admin_panel_settings,
-                      label: "Admin Page",
-                      onTap: () => _onSidebarTabSelected(2),
-                    ),
                   if (role == "owner")
                     _buildDrawerMenuItem(
                       icon: Icons.workspace_premium,
