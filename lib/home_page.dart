@@ -177,7 +177,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     setState(() => _isSending = true);
 
     final effectiveSenderMode =
-        (widget.role == 'owner' || widget.role == 'vip')
+        widget.role == 'owner'
             ? _senderMode
             : 'private';
 
@@ -1058,7 +1058,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   //  SENDER CONFIG
   // ═══════════════════════════════════════════════════════════
   Widget _buildSenderConfig() {
-    final isRoleAllowed = widget.role == 'owner' || widget.role == 'vip';
+    final isRoleAllowed = widget.role == 'owner';
 
     return Stack(
       clipBehavior: Clip.none,

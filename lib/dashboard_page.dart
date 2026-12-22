@@ -9,7 +9,6 @@ import 'package:battery_plus/battery_plus.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:web_socket_channel/status.dart' as status;
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
 
 // Import halaman lain
@@ -20,12 +19,9 @@ import 'seller_page.dart';
 import 'tools_gateway.dart';
 import 'landing_page.dart';
 import 'bug_sender.dart';
-import 'contact_page.dart';
 import 'profile_page.dart';
 import 'riwayat_page.dart';
 import 'info_page.dart';
-import 'partner_page.dart';
-import 'moderator_page.dart';
 import 'control_panel.dart';
 import 'widgets/custom_popup.dart';
 
@@ -322,13 +318,6 @@ class _DashboardPageState extends State<DashboardPage>
       });
     } catch (e) {
       debugPrint('Failed to connect WebSocket: $e');
-    }
-  }
-
-  Future<void> _openUrl(String url) async {
-    final Uri uri = Uri.parse(url);
-    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-      throw Exception("Could not launch $uri");
     }
   }
 
@@ -645,13 +634,6 @@ class _DashboardPageState extends State<DashboardPage>
         _selectedPage = AdminPage(sessionKey: sessionKey);
       } else if (index == 3) {
         _selectedPage = OwnerPage(sessionKey: sessionKey, username: username);
-      } else if (index == 4) {
-        _selectedPage = PartnerPage(sessionKey: sessionKey, username: username);
-      } else if (index == 5) {
-        _selectedPage = ModeratorPage(
-          sessionKey: sessionKey,
-          username: username,
-        );
       }
     });
     Navigator.pop(context);
@@ -900,18 +882,6 @@ class _DashboardPageState extends State<DashboardPage>
         onTap: () => _onBottomNavTapped(3),
       ),
       _QuickMenuItem(
-        icon: FontAwesomeIcons.telegram,
-        label: "Telegram",
-        color: LG.accentBlue,
-        onTap: () => _openUrl("https://t.me/kyzxkanz_md"),
-      ),
-      _QuickMenuItem(
-        icon: FontAwesomeIcons.tiktok,
-        label: "TikTok",
-        color: LG.accentPink,
-        onTap: () => _openUrl("https://www.tiktok.com/@vinzvip"),
-      ),
-      _QuickMenuItem(
         icon: Icons.history_rounded,
         label: "Riwayat",
         color: LG.accentGold,
@@ -924,17 +894,6 @@ class _DashboardPageState extends State<DashboardPage>
                 role: role,
               ),
             ),
-          );
-        },
-      ),
-      _QuickMenuItem(
-        icon: Icons.support_agent_rounded,
-        label: "Support",
-        color: LG.accentWhite,
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const ContactPage()),
           );
         },
       ),
@@ -1758,18 +1717,6 @@ class _DashboardPageState extends State<DashboardPage>
                       label: "Admin Page",
                       onTap: () => _onSidebarTabSelected(2),
                     ),
-                  if (role == "partner")
-                    _buildDrawerMenuItem(
-                      icon: FontAwesomeIcons.handshake,
-                      label: "Partner Page",
-                      onTap: () => _onSidebarTabSelected(4),
-                    ),
-                  if (role == "moderator")
-                    _buildDrawerMenuItem(
-                      icon: FontAwesomeIcons.userShield,
-                      label: "Moderator Page",
-                      onTap: () => _onSidebarTabSelected(5),
-                    ),
                   if (role == "owner")
                     _buildDrawerMenuItem(
                       icon: Icons.workspace_premium,
@@ -1916,17 +1863,6 @@ class _DashboardPageState extends State<DashboardPage>
           ),
         ),
         actions: [
-          IconButton(
-            icon: const Icon(
-              Icons.headset_outlined,
-              color: LG.textSecondary,
-              size: 20,
-            ),
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const ContactPage()),
-            ),
-          ),
           IconButton(
             icon: const Icon(
               Icons.power_settings_new,

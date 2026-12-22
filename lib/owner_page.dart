@@ -53,12 +53,9 @@ class _OwnerPageState extends State<OwnerPage> {
   List<dynamic> filteredList = [];
 
   final List<String> roleOptions = [
-    'moderator',
-    'partner',
     'admin',
     'reseller',
-    'vip',
-    'member'
+    'member',
   ];
   String selectedRole = 'member';
 
@@ -215,16 +212,12 @@ class _OwnerPageState extends State<OwnerPage> {
   // ═══════════════════════════════════════════════════════════════
   Color _roleColor(String role) {
     switch (role.toLowerCase()) {
-      case 'moderator':
+      case 'owner':
         return LG.accentPurple;
-      case 'partner':
-        return LG.accentOrange;
       case 'admin':
         return LG.accentRed;
       case 'reseller':
         return LG.accentBlue;
-      case 'vip':
-        return LG.accentGold;
       case 'member':
       default:
         return LG.accentGreen;
@@ -233,16 +226,12 @@ class _OwnerPageState extends State<OwnerPage> {
 
   IconData _roleIcon(String role) {
     switch (role.toLowerCase()) {
-      case 'moderator':
-        return FontAwesomeIcons.shieldHalved;
-      case 'partner':
-        return FontAwesomeIcons.handshake;
+      case 'owner':
+        return FontAwesomeIcons.crown;
       case 'admin':
         return FontAwesomeIcons.userShield;
       case 'reseller':
         return FontAwesomeIcons.store;
-      case 'vip':
-        return FontAwesomeIcons.crown;
       case 'member':
       default:
         return FontAwesomeIcons.user;

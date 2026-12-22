@@ -1,7 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'login_page.dart';
 
@@ -191,11 +190,6 @@ class _LandingPageState extends State<LandingPage> {
 
                   const SizedBox(height: 16),
 
-                  // ─── SOSMED BUTTONS ───
-                  _buildSocialButtons(),
-
-                  const SizedBox(height: 16),
-
                   // ─── POWERED BY ───
                   const Text(
                     'Powered by ZERO',
@@ -330,74 +324,6 @@ class _LandingPageState extends State<LandingPage> {
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  //  SOSMED BUTTONS — TELEGRAM + TIKTOK
-  // ═══════════════════════════════════════════════════════════
-  Widget _buildSocialButtons() {
-    return Row(
-      children: [
-        Expanded(
-          child: _socialButton(
-            icon: FontAwesomeIcons.telegram,
-            label: 'Telegram',
-            url: 'https://t.me/kyzxkanz_md',
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _socialButton(
-            icon: FontAwesomeIcons.tiktok,
-            label: 'TikTok',
-            url: 'https://www.tiktok.com/@vinzvip',
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _socialButton({
-    required IconData icon,
-    required String label,
-    required String url,
-  }) {
-    return GestureDetector(
-      onTap: () => _openUrl(url),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(14),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.18),
-                width: 1,
-              ),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                FaIcon(icon, color: Colors.white, size: 16),
-                const SizedBox(width: 10),
-                Text(
-                  label,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.3,
-                  ),
-                ),
-              ],
-            ),
           ),
         ),
       ),
