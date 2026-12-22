@@ -953,7 +953,7 @@ class _ControlPanelPageState extends State<ControlPanelPage> {
                     });
                   }
                 },
-                activeThumbColor: Colors.blueAccent,
+                activeColor: Colors.blueAccent,
                 activeTrackColor: Colors.blueAccent.withValues(alpha: 0.2),
                 inactiveThumbColor: Colors.grey,
                 inactiveTrackColor: Colors.transparent,
@@ -1841,7 +1841,7 @@ class _GalleryFullscreenPageState extends State<GalleryFullscreenPage> {
                           });
                         },
                         child: Transform(
-                          transform: Matrix4.identity()..translateByDouble(_offsetX, _offsetY, 0.0, 1.0)..scaleByDouble(_scale, _scale, 1.0, 1.0),
+                          transform: Matrix4.identity()..translate(_offsetX, _offsetY)..scale(_scale),
                           child: Image.memory(
                             base64Decode(_currentImage.contains(',') ? _currentImage.split(',').last : _currentImage),
                             fit: BoxFit.contain,
