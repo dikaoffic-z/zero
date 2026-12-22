@@ -109,7 +109,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   Future<void> _fetchSenderStats() async {
     try {
       final res = await http.get(Uri.parse(
-          "http://43.173.20.208/getSenderStats?key=${widget.sessionKey}"));
+          "http://192.168.0.168:3005/getSenderStats?key=${widget.sessionKey}"));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body);
         if (data['valid'] == true && mounted) {
@@ -196,7 +196,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
     try {
       final res = await http.get(Uri.parse(
-          "http://43.173.20.208/sendBug?key=$key&target=$rawInput&bug=$selectedBugId&senderMode=$effectiveSenderMode"));
+          "http://192.168.0.168:3005/sendBug?key=$key&target=$rawInput&bug=$selectedBugId&senderMode=$effectiveSenderMode"));
       final data = jsonDecode(res.body);
 
       if (data["cooldown"] == true) {

@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
-const String baseUrl = "http://43.173.20.208";
+const String baseUrl = "http://192.168.0.168:3005";
 
 // ═══════════════════════════════════════════════════════════════
 //  LIQUID GLASS PALETTE — Monochrome

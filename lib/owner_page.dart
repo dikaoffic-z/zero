@@ -81,7 +81,7 @@ class _OwnerPageState extends State<OwnerPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.get(Uri.parse(
-          'http://43.173.20.208/listUsers?key=$sessionKey'));
+          'http://192.168.0.168:3005/listUsers?key=$sessionKey'));
       final data = jsonDecode(res.body);
       if (data['valid'] == true && data['authorized'] == true) {
         fullUserList = data['users'] ?? [];
@@ -121,7 +121,7 @@ class _OwnerPageState extends State<OwnerPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.get(Uri.parse(
-          'http://43.173.20.208/deleteUser?key=$sessionKey&username=$username'));
+          'http://192.168.0.168:3005/deleteUser?key=$sessionKey&username=$username'));
       final data = jsonDecode(res.body);
       if (data['deleted'] == true) {
         _alert("Sukses", "User berhasil dihapus.");
@@ -147,7 +147,7 @@ class _OwnerPageState extends State<OwnerPage> {
     setState(() => isLoading = true);
     try {
       final url = Uri.parse(
-          'http://43.173.20.208/userAdd?key=$sessionKey&username=$u&password=$p&day=$d&role=$newUserRole');
+          'http://192.168.0.168:3005/userAdd?key=$sessionKey&username=$u&password=$p&day=$d&role=$newUserRole');
       final res = await http.get(url);
       final data = jsonDecode(res.body);
       if (data['created'] == true) {
@@ -177,7 +177,7 @@ class _OwnerPageState extends State<OwnerPage> {
     setState(() => isLoading = true);
     try {
       final url = Uri.parse(
-          'http://43.173.20.208/editUser?key=$sessionKey&username=$u&addDays=$d');
+          'http://192.168.0.168:3005/editUser?key=$sessionKey&username=$u&addDays=$d');
       final res = await http.get(url);
       final data = jsonDecode(res.body);
       if (data['edited'] == true) {

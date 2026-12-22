@@ -104,7 +104,7 @@ class _InfoPageState extends State<InfoPage> with TickerProviderStateMixin {
   Future<void> _fetchServerInfo() async {
     try {
       await http.get(Uri.parse(
-          'http://43.173.20.208/getServerInfo?key=${widget.sessionKey}'));
+          'http://192.168.0.168:3005/getServerInfo?key=${widget.sessionKey}'));
       if (mounted) setState(() => isLoading = false);
     } catch (_) {
       if (mounted) setState(() => isLoading = false);
@@ -121,7 +121,7 @@ class _InfoPageState extends State<InfoPage> with TickerProviderStateMixin {
     final start = DateTime.now();
     try {
       final res = await http.get(Uri.parse(
-              'http://43.173.20.208/ping?key=${widget.sessionKey}'))
+              'http://192.168.0.168:3005/ping?key=${widget.sessionKey}'))
           .timeout(const Duration(seconds: 3));
       final duration = DateTime.now().difference(start).inMilliseconds;
 
